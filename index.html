@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="isli is a quiet digital art magazine for considered images, artists, and editorial fragments."
+    />
+    <title>isli | Digital Art Magazine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ink: "#0a1628",
+              inkSoft: "#101f35",
+              gold: "#d4af37",
+              pearl: "#f5f0e6",
+            },
+            fontFamily: {
+              display: ["Playfair Display", "serif"],
+              sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+            },
+            keyframes: {
+              reveal: {
+                "0%": { opacity: "0", transform: "translateY(28px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+              drift: {
+                "0%, 100%": { transform: "translate3d(0,0,0) scale(1)" },
+                "50%": { transform: "translate3d(0,-12px,0) scale(1.02)" },
+              },
+            },
+            animation: {
+              reveal: "reveal 900ms cubic-bezier(.2,.75,.2,1) both",
+              "reveal-slow": "reveal 1200ms cubic-bezier(.2,.75,.2,1) both",
+              drift: "drift 12s ease-in-out infinite",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .memory-card {
+        perspective: 1000px;
+      }
+
+      .memory-inner {
+        transform-style: preserve-3d;
+        transition: transform 0.55s ease-in-out;
+      }
+
+      .memory-card[data-flipped="true"] .memory-inner,
+      .memory-card[data-matched="true"] .memory-inner {
+        transform: rotateY(180deg);
+      }
+
+      .memory-face {
+        backface-visibility: hidden;
+      }
+
+      .memory-front {
+        transform: rotateY(180deg);
+      }
+
+      .memory-card[data-matched="true"] .memory-inner {
+        box-shadow: 0 0 28px rgba(212, 175, 55, 0.42);
+      }
+
+      @keyframes memory-shake {
+        0%,
+        100% {
+          transform: translateX(0) rotateY(180deg);
+        }
+
+        25% {
+          transform: translateX(-6px) rotateY(180deg);
+        }
+
+        50% {
+          transform: translateX(6px) rotateY(180deg);
+        }
+
+        75% {
+          transform: translateX(-4px) rotateY(180deg);
+        }
+      }
+
+      .memory-card[data-shake="true"] .memory-inner {
+        animation: memory-shake 420ms ease-in-out;
+      }
+
+      @keyframes memory-modal-in {
+        from {
+          opacity: 0;
+          transform: translateY(18px) scale(0.97);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-ink font-sans text-pearl antialiased selection:bg-gold selection:text-ink">
+    <header
+      class="fixed left-0 top-0 z-50 flex w-full items-center justify-between px-5 py-5 text-[0.68rem] font-semibold uppercase tracking-[0.34em] text-pearl/70 sm:px-8 lg:px-12"
+      aria-label="Primary navigation"
+    >
+      <a href="#top" class="font-display text-base normal-case tracking-normal text-gold">isli</a>
+      <nav class="flex items-center gap-5 sm:gap-8" aria-label="Magazine sections">
+        <a class="transition hover:text-gold" href="#art">Art</a>
+        <a class="transition hover:text-gold" href="#game">Game</a>
+        <a class="transition hover:text-gold" href="short-film.html">Short Film</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section
+        class="relative flex min-h-screen overflow-hidden border-b border-gold/20 px-5 pt-28 sm:px-8 lg:px-12"
+        aria-labelledby="hero-title"
+      >
+        <div class="absolute inset-0 opacity-25">
+          <img
+            class="h-full w-full animate-drift object-cover"
+            src="images/IMG_3788.JPG"
+            alt="Illustration of a warrior with a bird companion at sunset"
+          />
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/88 to-ink"></div>
+        <div
+          class="relative z-10 grid w-full grid-cols-1 content-end gap-10 pb-14 md:grid-cols-12 md:pb-20 lg:pb-24"
+        >
+          <div class="md:col-span-8">
+            <p class="mb-5 animate-reveal text-xs font-semibold uppercase tracking-[0.44em] text-gold/90">
+              Digital art review
+            </p>
+            <h1
+              id="hero-title"
+              class="animate-reveal-slow font-display text-[25vw] font-extrabold leading-[0.72] tracking-normal text-pearl sm:text-[22vw] md:text-[18vw] lg:text-[15rem]"
+            >
+              isli
+            </h1>
+          </div>
+          <aside
+            class="animate-reveal border-l border-gold/50 pl-5 text-sm leading-7 text-pearl/72 [animation-delay:260ms] md:col-span-3 md:col-start-10 md:self-end"
+          >
+            <p>
+              digital art and short film projects
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="art" class="px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-32" aria-labelledby="art-title">
+        <div class="mb-14 grid gap-8 md:grid-cols-12 md:items-end">
+          <div class="md:col-span-7">
+            <p class="mb-4 text-xs font-semibold uppercase tracking-[0.4em] text-gold">Featured Art</p>
+            <h2 id="art-title" class="font-display text-5xl font-bold leading-none text-pearl sm:text-6xl lg:text-7xl">
+              Composed slowly, seen sharply.
+            </h2>
+          </div>
+          <p class="max-w-md text-sm leading-7 text-pearl/62 md:col-span-4 md:col-start-9">
+            Fifteen works arranged as an editorial spread: uneven, deliberate, and generous with silence.
+          </p>
+        </div>
+
+        <div class="grid auto-rows-[18rem] grid-cols-1 gap-4 md:grid-cols-12 md:gap-5 lg:auto-rows-[13rem]">
+          <article class="group relative overflow-hidden border border-gold/20 bg-inkSoft md:col-span-7 md:row-span-3">
+            <img
+              class="h-full w-full object-cover transition duration-700 group-hover:scale-105 group-hover:opacity-75"
+              src="images/IMG_3788.JPG"
+              alt="Warrior standing above a field of sheep at sunset"
+            />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/70 to-transparent p-6 opacity-100">
+              <p class="text-xs uppercase tracking-[0.36em] text-gold">Cover Study</p>
+              <h3 class="mt-2 font-display text-3xl font-bold text-pearl">Achilles at Dusk</h3>
+            </div>
+          </article>
+
+          <article class="group relative overflow-hidden border border-gold/20 bg-inkSoft md:col-span-5 md:row-span-2">
+            <img
+              class="h-full w-full object-cover transition duration-700 group-hover:scale-105 group-hover:opacity-70"
+              src="images/IMG_3789.JPG"
+              alt="Pregnant warrior Cassandra charging with a spear and shield"
+            />
+            <div class="absolute inset-0 flex items-end bg-ink/0 p-6 transition duration-500 group-hover:bg-ink/35">
+              <div>
+                <p class="text-xs uppercase tracking-[0.32em] text-gold">Character</p>
+                <h3 class="mt-2 font-display text-2xl font-bold">Cassandra in Motion</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="group relative overflow-hidden border border-gold/20 bg-inkSoft md:col-span-5">
+            <img
+              class="h-full w-full object-contain p-4 transition duration-700 group-hover:scale-105 group-hover:opacity-80"
+              src="images/IMG_3794.JPG"
+              alt="Annotated character sheet for Achilles and companion bird"
+            />
+            <div class="absolute inset-0 flex items-end p-5">
+              <div>
+                <p class="text-xs uppercase tracking-[0.28em] text-gold">Notes</p>
+                <h3 class="mt-2 font-display text-xl font-bold">Achilles Study</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="group relative overflow-hidden border border-gold/20 bg-inkSoft md:col-span-8 md:row-span-2">
+            <img
+              class="h-full w-full object-contain p-4 transition duration-700 group-hover:scale-105 group-hover:opacity-80"
+              src="images/IMG_3791.JPG"
+              alt="Construction sheet for Cassandra character design"
+            />
+            <div class="absolute inset-0 flex items-end p-5">
+              <div>
+                <p class="text-xs uppercase tracking-[0.28em] text-gold">Process</p>
+                <h3 class="mt-2 font-display text-xl font-bold">Construction Sheet</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="group relative overflow-hidden border border-gold/20 bg-inkSoft md:col-span-4 md:row-span-2">
+            <img
+              class="h-full w-full object-cover transition duration-700 group-hover:scale-105 group-hover:opacity-75"
+              src="images/IMG_4816.PNG"
+              alt="Dark industrial figure holding a flame tool"
+            />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/70 to-transparent p-6">
+              <p class="text-xs uppercase tracking-[0.36em] text-gold">Scene</p>
+              <h3 class="mt-2 font-display text-3xl font-bold text-pearl">Hey...</h3>
+            </div>
+          </article>
+
+          <article class="group relative overflow-hidden border border-gold/20 bg-inkSoft md:col-span-8 md:row-span-2">
+            <img
+              class="h-full w-full object-contain p-4 transition duration-700 group-hover:scale-105 group-hover:opacity-80"
+              src="images/IMG_3792.JPG"
+              alt="Action pose sheet for Cassandra character"
+            />
+            <div class="absolute inset-0 flex items-end bg-ink/10 p-6 transition duration-500 group-hover:bg-ink/40">
+              <div>
+                <p class="text-xs uppercase tracking-[0.32em] text-gold">Gesture</p>
+                <h3 class="mt-2 font-display text-2xl font-bold">Action Pose Sheet</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="group relative overflow-hidden border border-gold/20 bg-inkSoft md:col-span-4 md:row-span-2">
+            <img
+              class="h-full w-full object-cover transition duration-700 group-hover:scale-105 group-hover:opacity-75"
+              src="images/IMG_3795.JPG"
+              alt="Annotated character sheet for Cassandra"
+            />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/70 to-transparent p-6">
+              <p class="text-xs uppercase tracking-[0.32em] text-gold">Profile</p>
+              <h3 class="mt-2 font-display text-2xl font-bold">Cassandra Notes</h3>
+            </div>
+          </article>
+
+          <article class="group relative overflow-hidden border border-gold/20 bg-inkSoft md:col-span-7 md:row-span-2">
+            <img
+              class="h-full w-full object-contain p-4 transition duration-700 group-hover:scale-105 group-hover:opacity-80"
+              src="images/IMG_3793.JPG"
+              alt="Cassandra expression sheet with multiple faces"
+            />
+            <div class="absolute inset-0 flex items-end p-6">
+              <div>
+                <p class="text-xs uppercase tracking-[0.32em] text-gold">Expression</p>
+                <h3 class="mt-2 font-display text-2xl font-bold">Face Studies</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="group relative overflow-hidden border border-gold/20 bg-inkSoft md:col-span-5 md:row-span-2">
+            <img
+              class="h-full w-full object-contain p-4 transition duration-700 group-hover:scale-105 group-hover:opacity-80"
+              src="images/IMG_3796.JPG"
+              alt="Turnaround sheet showing front side and back views"
+            />
+            <div class="absolute inset-0 flex items-end p-6">
+              <div>
+                <p class="text-xs uppercase tracking-[0.32em] text-gold">Model</p>
+                <h3 class="mt-2 font-display text-2xl font-bold">Turnaround</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="group relative overflow-hidden border border-gold/20 bg-inkSoft md:col-span-7 md:row-span-3">
+            <img
+              class="h-full w-full object-cover transition duration-700 group-hover:scale-105 group-hover:opacity-75"
+              src="images/IMG_4817.jpg"
+              alt="Poster artwork titled Monochromacy with a dark audience scene"
+            />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/70 to-transparent p-6">
+              <p class="text-xs uppercase tracking-[0.36em] text-gold">Poster</p>
+              <h3 class="mt-2 font-display text-3xl font-bold text-pearl">Monochromacy</h3>
+            </div>
+          </article>
+
+          <article class="group relative overflow-hidden border border-gold/20 bg-inkSoft md:col-span-5 md:row-span-2">
+            <img
+              class="h-full w-full object-contain p-4 transition duration-700 group-hover:scale-105 group-hover:opacity-80"
+              src="images/IMG_4849.jpg"
+              alt="Aquatic character concept sheet with mermaid forms"
+            />
+            <div class="absolute inset-0 flex items-end p-6">
+              <div>
+                <p class="text-xs uppercase tracking-[0.32em] text-gold">Concept</p>
+                <h3 class="mt-2 font-display text-2xl font-bold">Tide Forms</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="group relative overflow-hidden border border-gold/20 bg-inkSoft md:col-span-5 md:row-span-2">
+            <img
+              class="h-full w-full object-cover transition duration-700 group-hover:scale-105 group-hover:opacity-75"
+              src="images/IMG_4850.jpg"
+              alt="Blacksmith forging a glowing sword in a workshop"
+            />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/70 to-transparent p-6">
+              <p class="text-xs uppercase tracking-[0.32em] text-gold">Interior</p>
+              <h3 class="mt-2 font-display text-2xl font-bold">The Swordmaker</h3>
+            </div>
+          </article>
+
+          <article class="group relative overflow-hidden border border-gold/20 bg-inkSoft md:col-span-4 md:row-span-2">
+            <img
+              class="h-full w-full object-contain p-4 transition duration-700 group-hover:scale-105 group-hover:opacity-80"
+              src="images/IMG_4849-2.jpg"
+              alt="Alternate aquatic character concept sheet"
+            />
+            <div class="absolute inset-0 flex items-end p-6">
+              <div>
+                <p class="text-xs uppercase tracking-[0.32em] text-gold">Archive</p>
+                <h3 class="mt-2 font-display text-2xl font-bold">Tide Forms II</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="group relative overflow-hidden border border-gold/20 bg-inkSoft md:col-span-4 md:row-span-2">
+            <img
+              class="h-full w-full object-cover transition duration-700 group-hover:scale-105 group-hover:opacity-75"
+              src="images/IMG_4850-2.jpg"
+              alt="Alternate blacksmith scene with a glowing blade"
+            />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/70 to-transparent p-6">
+              <p class="text-xs uppercase tracking-[0.32em] text-gold">Archive</p>
+              <h3 class="mt-2 font-display text-2xl font-bold">Forge Variant</h3>
+            </div>
+          </article>
+
+          <article class="group relative overflow-hidden border border-gold/20 bg-inkSoft md:col-span-8 md:row-span-3">
+            <img
+              class="h-full w-full object-cover transition duration-700 group-hover:scale-105 group-hover:opacity-75"
+              src="images/IMG_4853.jpg"
+              alt="Two figures moving through a forest with magical fire and blue mist"
+            />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/70 to-transparent p-6">
+              <p class="text-xs uppercase tracking-[0.36em] text-gold">Narrative</p>
+              <h3 class="mt-2 font-display text-3xl font-bold text-pearl">Through the Woods</h3>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="game" class="border-t border-gold/20 px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-32" aria-labelledby="game-title">
+        <div class="mb-12 grid gap-8 md:grid-cols-12 md:items-end">
+          <div class="md:col-span-7">
+            <p class="mb-4 text-xs font-semibold uppercase tracking-[0.4em] text-gold">Game</p>
+            <h2 id="game-title" class="font-display text-5xl font-bold leading-none text-pearl sm:text-6xl lg:text-7xl">
+              Memory in fragments.
+            </h2>
+          </div>
+          <p class="max-w-md text-sm leading-7 text-pearl/62 md:col-span-4 md:col-start-9">
+            Match the artwork pairs. A small pause inside the archive.
+          </p>
+        </div>
+
+        <div class="grid gap-8 lg:grid-cols-12 lg:items-start">
+          <div class="border-y border-gold/20 py-5 lg:col-span-3 lg:sticky lg:top-24">
+            <div class="grid grid-cols-2 gap-4 text-sm sm:grid-cols-4 lg:grid-cols-1">
+              <div>
+                <p class="text-[0.65rem] font-bold uppercase tracking-[0.28em] text-gold/80">Moves</p>
+                <p id="game-moves" class="mt-1 text-2xl font-semibold text-pearl">0</p>
+              </div>
+              <div>
+                <p class="text-[0.65rem] font-bold uppercase tracking-[0.28em] text-gold/80">Matches</p>
+                <p id="game-matches" class="mt-1 text-2xl font-semibold text-pearl">0 / 6</p>
+              </div>
+              <div>
+                <p class="text-[0.65rem] font-bold uppercase tracking-[0.28em] text-gold/80">Time</p>
+                <p id="game-timer" class="mt-1 text-2xl font-semibold text-pearl">00:00</p>
+              </div>
+              <div class="flex items-end justify-end lg:justify-start">
+                <button
+                  id="game-reset"
+                  class="h-11 w-11 border border-gold text-2xl leading-none text-gold transition hover:bg-gold hover:text-ink focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-ink"
+                  type="button"
+                  aria-label="Reset matching card game"
+                >
+                  ↺
+                </button>
+              </div>
+            </div>
+            <p id="game-status" class="mt-6 text-sm leading-7 text-pearl/62" aria-live="polite">
+              Find the six pairs.
+            </p>
+          </div>
+
+          <div
+            id="memory-board"
+            class="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4 lg:col-span-9"
+            aria-label="Matching card game"
+          ></div>
+        </div>
+      </section>
+
+      <section id="contact" class="border-t border-gold/20 px-5 py-16 sm:px-8 lg:px-12" aria-labelledby="contact-title">
+        <div class="grid gap-8 md:grid-cols-12 md:items-end">
+          <div class="md:col-span-5">
+            <p class="mb-4 text-xs font-semibold uppercase tracking-[0.4em] text-gold">Contact us</p>
+            <h2 id="contact-title" class="font-display text-5xl font-bold leading-none text-pearl sm:text-6xl">
+              @ffrommarss
+            </h2>
+          </div>
+          <a
+            class="border-l border-gold/50 pl-5 text-sm leading-7 text-pearl/72 transition hover:text-gold md:col-span-3 md:col-start-10"
+            href="https://www.instagram.com/ffrommarss"
+            aria-label="Open Instagram profile @ffrommarss"
+          >
+            Instagram
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <div
+      id="memory-modal"
+      class="fixed inset-0 z-[70] hidden items-center justify-center bg-ink/80 px-5 backdrop-blur-md"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="memory-modal-title"
+    >
+      <div
+        class="w-full max-w-md rounded-2xl border border-gold/70 bg-inkSoft/90 p-8 text-center shadow-2xl backdrop-blur-xl [animation:memory-modal-in_420ms_ease-out_both]"
+      >
+        <p class="text-5xl text-gold" aria-hidden="true">✦</p>
+        <h2 id="memory-modal-title" class="mt-5 font-display text-4xl font-bold text-gold">
+          You found them all.
+        </h2>
+        <p id="memory-modal-summary" class="mt-4 text-sm leading-7 text-pearl/75"></p>
+        <div class="mt-8 grid gap-3 sm:grid-cols-2">
+          <button
+            id="memory-play-again"
+            class="rounded-full bg-gold px-5 py-3 text-sm font-bold uppercase tracking-[0.18em] text-ink transition hover:bg-pearl focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-inkSoft"
+            type="button"
+          >
+            Play Again
+          </button>
+          <button
+            id="memory-share"
+            class="rounded-full border border-gold px-5 py-3 text-sm font-bold uppercase tracking-[0.18em] text-gold transition hover:bg-gold hover:text-ink focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-inkSoft"
+            type="button"
+          >
+            Share Score
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <footer
+      id="footer"
+      class="flex flex-col gap-6 px-5 py-10 text-xs uppercase tracking-[0.32em] text-pearl/48 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12"
+    >
+      <p><span class="font-display text-base normal-case tracking-normal text-gold">isli</span> © 2026</p>
+      <div class="flex gap-5" aria-label="Social links">
+        <a class="transition hover:text-gold" href="https://www.instagram.com/ffrommarss" aria-label="Instagram">IG</a>
+      </div>
+    </footer>
+
+    <script>
+      const animatedItems = document.querySelectorAll("article");
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("animate-reveal");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      animatedItems.forEach(item => {
+        item.classList.add("opacity-0");
+        observer.observe(item);
+      });
+
+      const memoryBoard = document.querySelector("#memory-board");
+      const gameMoves = document.querySelector("#game-moves");
+      const gameMatches = document.querySelector("#game-matches");
+      const gameTimer = document.querySelector("#game-timer");
+      const gameStatus = document.querySelector("#game-status");
+      const gameReset = document.querySelector("#game-reset");
+      const memoryModal = document.querySelector("#memory-modal");
+      const memoryModalSummary = document.querySelector("#memory-modal-summary");
+      const memoryPlayAgain = document.querySelector("#memory-play-again");
+      const memoryShare = document.querySelector("#memory-share");
+      const memoryImages = [
+        { id: "achilles", src: "images/IMG_3788.JPG", alt: "Warrior with bird companion at sunset" },
+        { id: "cassandra", src: "images/IMG_3789.JPG", alt: "Cassandra charging with spear and shield" },
+        { id: "monochromacy", src: "images/IMG_4817.jpg", alt: "Monochromacy poster artwork" },
+        { id: "woods", src: "images/IMG_4853.jpg", alt: "Two figures moving through a forest" },
+        { id: "forge", src: "images/IMG_4850.jpg", alt: "Blacksmith forging a glowing sword" },
+        { id: "signal", src: "images/IMG_4816.PNG", alt: "Dark figure holding a flame tool" },
+      ];
+      const memoryFocusableSelector = "button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])";
+
+      let memoryCards = [];
+      let openCards = [];
+      let memoryMoves = 0;
+      let memoryMatches = 0;
+      let memoryLocked = false;
+      let memoryTimerId = null;
+      let memoryStartedAt = null;
+      let memoryLastFocused = null;
+
+      function initMemoryGame() {
+        memoryCards = shuffleMemoryCards(
+          memoryImages.flatMap(card => [
+            { ...card, key: `${card.id}-a` },
+            { ...card, key: `${card.id}-b` },
+          ])
+        );
+        openCards = [];
+        memoryMoves = 0;
+        memoryMatches = 0;
+        memoryLocked = false;
+        stopMemoryTimer();
+        memoryStartedAt = null;
+        closeMemoryModal();
+        updateMemoryStats();
+        renderMemoryCards();
+        gameStatus.textContent = "Find the six pairs.";
+      }
+
+      function shuffleMemoryCards(cards) {
+        const shuffled = [...cards];
+        for (let index = shuffled.length - 1; index > 0; index -= 1) {
+          const swapIndex = Math.floor(Math.random() * (index + 1));
+          [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+        }
+        return shuffled;
+      }
+
+      function renderMemoryCards() {
+        memoryBoard.innerHTML = memoryCards
+          .map(
+            (card, index) => `
+              <button
+                class="memory-card group relative aspect-[3/4] w-full focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-ink"
+                type="button"
+                data-id="${card.id}"
+                data-index="${index}"
+                aria-label="Reveal artwork card ${index + 1}"
+                aria-pressed="false"
+              >
+                <span class="memory-inner pointer-events-none absolute inset-0 block rounded-lg">
+                  <span class="memory-face absolute inset-0 overflow-hidden rounded-lg border border-gold bg-inkSoft shadow-lg transition duration-300 group-hover:-translate-y-1 group-hover:shadow-2xl">
+                    <span class="absolute inset-0 opacity-80">
+                      <svg class="h-full w-full" viewBox="0 0 240 320" aria-hidden="true">
+                        <defs>
+                          <pattern id="isli-card-${index}" width="80" height="80" patternUnits="userSpaceOnUse">
+                            <path d="M40 5 75 40 40 75 5 40Z" fill="none" stroke="#d4af37" stroke-width="1.2" opacity=".36" />
+                            <circle cx="40" cy="40" r="15" fill="none" stroke="#d4af37" stroke-width="1" opacity=".28" />
+                            <path d="M40 5v70M5 40h70" stroke="#d4af37" stroke-width=".7" opacity=".16" />
+                          </pattern>
+                        </defs>
+                        <rect width="240" height="320" fill="url(#isli-card-${index})" />
+                      </svg>
+                    </span>
+                    <span class="absolute inset-4 rounded-md border border-gold/30"></span>
+                    <span class="absolute inset-0 flex items-center justify-center font-display text-4xl font-bold text-gold">i</span>
+                  </span>
+                  <span class="memory-face memory-front absolute inset-0 overflow-hidden rounded-lg border border-gold/70 bg-inkSoft">
+                    <img class="h-full w-full object-cover" src="${card.src}" alt="${card.alt}" />
+                  </span>
+                </span>
+              </button>
+            `
+          )
+          .join("");
+
+        memoryBoard.querySelectorAll("button").forEach(card => {
+          card.addEventListener("click", handleMemoryCardClick);
+        });
+      }
+
+      function handleMemoryCardClick(event) {
+        const card = event.currentTarget;
+        if (memoryLocked || card.dataset.flipped === "true" || card.dataset.matched === "true") {
+          return;
+        }
+
+        startMemoryTimer();
+        flipMemoryCard(card);
+        openCards.push(card);
+
+        if (openCards.length === 2) {
+          memoryMoves += 1;
+          memoryLocked = true;
+          checkMemoryMatch();
+        }
+      }
+
+      function checkMemoryMatch() {
+        const [firstCard, secondCard] = openCards;
+        const isMatch = firstCard.dataset.id === secondCard.dataset.id;
+
+        if (isMatch) {
+          firstCard.dataset.matched = "true";
+          secondCard.dataset.matched = "true";
+          firstCard.disabled = true;
+          secondCard.disabled = true;
+          memoryMatches += 1;
+          openCards = [];
+          memoryLocked = false;
+          updateMemoryStats();
+
+          if (memoryMatches === memoryImages.length) {
+            stopMemoryTimer();
+            gameStatus.textContent = `All pairs found in ${memoryMoves} moves.`;
+            window.setTimeout(renderMemoryWinModal, 500);
+          } else {
+            gameStatus.textContent = "Matched. Keep going.";
+          }
+          return;
+        }
+
+        firstCard.dataset.shake = "true";
+        secondCard.dataset.shake = "true";
+        updateMemoryStats();
+        gameStatus.textContent = "Not a pair. Try the memory again.";
+
+        window.setTimeout(() => {
+          unflipMemoryCard(firstCard);
+          unflipMemoryCard(secondCard);
+          firstCard.dataset.shake = "false";
+          secondCard.dataset.shake = "false";
+          openCards = [];
+          memoryLocked = false;
+        }, 1000);
+      }
+
+      function flipMemoryCard(card) {
+        card.dataset.flipped = "true";
+        card.setAttribute("aria-pressed", "true");
+      }
+
+      function unflipMemoryCard(card) {
+        card.dataset.flipped = "false";
+        card.setAttribute("aria-pressed", "false");
+      }
+
+      function updateMemoryStats() {
+        gameMoves.textContent = String(memoryMoves);
+        gameMatches.textContent = `${memoryMatches} / ${memoryImages.length}`;
+        gameTimer.textContent = formatMemoryTime(getMemoryElapsedSeconds());
+      }
+
+      function startMemoryTimer() {
+        if (memoryTimerId) {
+          return;
+        }
+
+        memoryStartedAt = Date.now();
+        memoryTimerId = window.setInterval(() => {
+          gameTimer.textContent = formatMemoryTime(getMemoryElapsedSeconds());
+        }, 1000);
+      }
+
+      function stopMemoryTimer() {
+        if (memoryTimerId) {
+          window.clearInterval(memoryTimerId);
+        }
+        memoryTimerId = null;
+      }
+
+      function getMemoryElapsedSeconds() {
+        if (!memoryStartedAt) {
+          return 0;
+        }
+        return Math.floor((Date.now() - memoryStartedAt) / 1000);
+      }
+
+      function formatMemoryTime(totalSeconds) {
+        const minutes = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
+        const seconds = String(totalSeconds % 60).padStart(2, "0");
+        return `${minutes}:${seconds}`;
+      }
+
+      function renderMemoryWinModal() {
+        memoryLastFocused = document.activeElement;
+        memoryModalSummary.textContent = `Completed in ${memoryMoves} moves with a final time of ${gameTimer.textContent}.`;
+        memoryModal.classList.remove("hidden");
+        memoryModal.classList.add("flex");
+        memoryPlayAgain.focus();
+      }
+
+      function closeMemoryModal() {
+        memoryModal.classList.add("hidden");
+        memoryModal.classList.remove("flex");
+        memoryShare.textContent = "Share Score";
+        if (memoryLastFocused && document.contains(memoryLastFocused)) {
+          memoryLastFocused.focus();
+        }
+      }
+
+      function trapMemoryModalFocus(event) {
+        if (memoryModal.classList.contains("hidden") || event.key !== "Tab") {
+          return;
+        }
+
+        const focusableElements = [...memoryModal.querySelectorAll(memoryFocusableSelector)];
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (event.shiftKey && document.activeElement === firstElement) {
+          event.preventDefault();
+          lastElement.focus();
+        } else if (!event.shiftKey && document.activeElement === lastElement) {
+          event.preventDefault();
+          firstElement.focus();
+        }
+      }
+
+      async function shareMemoryScore() {
+        const result = `isli memory — ${memoryMoves} moves in ${gameTimer.textContent} ✦`;
+        try {
+          await navigator.clipboard.writeText(result);
+        } catch (error) {
+          const fallbackInput = document.createElement("textarea");
+          fallbackInput.value = result;
+          fallbackInput.className = "fixed left-[-9999px] top-0";
+          document.body.appendChild(fallbackInput);
+          fallbackInput.select();
+          document.execCommand("copy");
+          fallbackInput.remove();
+        }
+        memoryShare.textContent = "Copied";
+        window.setTimeout(() => {
+          memoryShare.textContent = "Share Score";
+        }, 1400);
+      }
+
+      gameReset.addEventListener("click", initMemoryGame);
+      memoryPlayAgain.addEventListener("click", initMemoryGame);
+      memoryShare.addEventListener("click", shareMemoryScore);
+      document.addEventListener("keydown", trapMemoryModalFocus);
+      initMemoryGame();
+    </script>
+  </body>
+</html>
